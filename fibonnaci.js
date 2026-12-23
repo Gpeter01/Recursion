@@ -1,3 +1,5 @@
+export { fibs }
+
 function checkValidity(number) {
   return Number.isInteger(number);
 }
