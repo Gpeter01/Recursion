@@ -1,0 +1,24 @@
+function sort(array = [], start, end) {
+  if (start < end) throw new Error('The start is less than the end, an error has occurred')
+  if (array[end] === array[start]) return [array[start]];
+
+  const mid = Math.floor((start + end) / 2);
+  const right = sort(array, start, mid);
+  const left = sort(array, mid + 1, end);
+
+  const sorted = [];
+  let rightIndex = 0;
+  let leftIndex = 0;
+
+ for (let i = start; i <= end; i++) {
+  if (!right[rightIndex] || !left[leftIndex]) {
+    sorted.push(right[rightIndex++] ?? left[leftIndex++]);
+    continue;
+  }
+  if (right[rightIndex] <= left[leftIndex]) {
+    sorted.push(right[rightIndex++]);
+  } else sorted.push(left[leftIndex++]);
+ }
+
+ return sorted;
+}
