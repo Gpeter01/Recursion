@@ -7,12 +7,12 @@ function checkValidity(number) {
 function fibs(number) {
   if (!checkValidity(number)) throw new Error('Enter a number');
   if (number < 0) return undefined;
-
+  
   let firstNumber = 0;
   let secondNumber = 1;
-
+  
   const fibs = [];
-
+  
   for (let i = 1; i <= number; i++) {
     if (i === 1) {
       fibs.push(firstNumber);
@@ -26,6 +26,29 @@ function fibs(number) {
     fibs.push(next);
     [firstNumber, secondNumber] = [secondNumber, next];
   }
-
+  
   return fibs;
+}
+
+function fibsRec(number) {
+  if (!checkValidity(number)) throw new Error('Enter a number');
+  if (number < 0) return undefined;
+  
+  const createFibs = (number, array = [], firstNumber = 0, secondNumber = 1) => {
+    if (number === 0) return array;
+    if (array.length === 0) {
+      array.push(firstNumber);
+      return createFibs(--number, array, firstNumber, secondNumber);
+    };
+    if (array.length === 1) {
+      array.push(secondNumber);
+      return createFibs(--number, array, firstNumber, secondNumber);
+    };
+
+    const next = firstNumber + secondNumber;
+    array.push(next);
+    return createFibs(--number, array, secondNumber, next);
+  }
+
+  return createFibs(number);
 }
