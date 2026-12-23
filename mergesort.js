@@ -1,3 +1,5 @@
+// This function right below this comment isn't to be exported, it has no error checks on it's own so it can't guarantee a safe sort/correct sort if unauthorised values are among the array input
+// i.e the sort function right here
 function sort(array = [], start, end) {
   if (start < end) throw new Error('The start is less than the end, an error has occurred')
   if (array[end] === array[start]) return [array[start]];
