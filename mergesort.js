@@ -1,3 +1,5 @@
+export { mergeSort };
+
 // This function right below this comment isn't to be exported, it has no error checks on it's own so it can't guarantee a safe sort/correct sort if unauthorised values are among the array input
 // i.e the sort function right here
 function sort(array = [], start, end) {
