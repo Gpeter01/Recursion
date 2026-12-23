@@ -1,4 +1,4 @@
-export { fibs }
+export { fibs, fibsRec }
 
 function checkValidity(number) {
   return Number.isInteger(number);
