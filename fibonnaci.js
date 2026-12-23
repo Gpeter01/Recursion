@@ -5,8 +5,8 @@ function checkValidity(number) {
 }
 
 function fibs(number) {
-  if (!checkValidity(number)) throw new Error('Enter a number');
-  if (number < 0) return undefined;
+  if (!checkValidity(number)) throw new TypeError('Enter a number(an integer in this case)');
+  if (number < 0) return [];
   
   let firstNumber = 0;
   let secondNumber = 1;
@@ -31,8 +31,8 @@ function fibs(number) {
 }
 
 function fibsRec(number) {
-  if (!checkValidity(number)) throw new Error('Enter a number');
-  if (number < 0) return undefined;
+  if (!checkValidity(number)) throw new TypeError('Enter a number(an integer in this case)');
+  if (number < 0) return [];
   
   const createFibs = (number, array = [], firstNumber = 0, secondNumber = 1) => {
     if (number === 0) return array;

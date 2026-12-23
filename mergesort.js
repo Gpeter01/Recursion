@@ -4,24 +4,26 @@ export { mergeSort };
 // i.e the sort function right here
 function sort(array = [], start, end) {
   if (end < start) throw new Error('The end is less than the start, an error has occurred');
-  if (array[end] === array[start]) return [array[start]];
+  if (start === end) return [array[start]];
 
   const mid = Math.floor((start + end) / 2);
-  const right = sort(array, start, mid);
-  const left = sort(array, mid + 1, end);
+  const left = sort(array, start, mid);
+  const right = sort(array, mid + 1, end);
 
   const sorted = [];
-  let rightIndex = 0;
   let leftIndex = 0;
+  let rightIndex = 0;
 
  for (let i = start; i <= end; i++) {
-  if (!right[rightIndex] || !left[leftIndex]) {
-    sorted.push(right[rightIndex++] ?? left[leftIndex++]);
-    continue;
-  }
-  if (right[rightIndex] <= left[leftIndex]) {
+  if (rightIndex >= right.length) {
+  sorted.push(left[leftIndex++]);
+  } else if (leftIndex >= left.length) {
     sorted.push(right[rightIndex++]);
-  } else sorted.push(left[leftIndex++]);
+  } else if (right[rightIndex] <= left[leftIndex]) {
+    sorted.push(right[rightIndex++]);
+  } else {
+    sorted.push(left[leftIndex++]);
+  }
  }
 
  return sorted;
