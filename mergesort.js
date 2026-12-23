@@ -29,3 +29,14 @@ function checkArrayValidity(array = []) {
   }
   return true;
 }
+
+function mergeSort(array = []) {
+  // This checks if the array is empty
+  if (array.length === 0) return [];
+  // This checks if the array is populated with only numbers
+  if (!checkArrayValidity(array)) throw new Error('Enter an array of numbers');
+  
+  const end = array.length - 1;
+  const start = 0;
+  return sort(array, start, end);
+}
