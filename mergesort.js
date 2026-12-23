@@ -22,3 +22,10 @@ function sort(array = [], start, end) {
 
  return sorted;
 }
+
+function checkArrayValidity(array = []) {
+  for (let i = 0; i < array.length; i++) {
+    if (!Number.isFinite(array[i])) return false;
+  }
+  return true;
+}
